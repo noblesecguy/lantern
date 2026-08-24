@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+coverage
+.DS_Store
+node_modules/.tmp
+*.tsbuildinfo
+
+# Local overrides only; .env.example is committed.
+.env
+.env.local

@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/*
+ * Warm editorial palette.
+ *
+ * Paper surfaces and warm near-black ink, rather than the cool greys most
+ * crypto dashboards reach for. A tip jar is a personal page someone shares, so
+ * it should read like stationery, not a trading terminal.
+ */
+@theme {
+  --color-paper-50: #fdfbf7;
+  --color-paper-100: #f7f3ec;
+  --color-paper-200: #efe9df;
+  --color-paper-300: #e3dace;
+  --color-paper-400: #cfc3b2;
+
+  --color-ink-900: #1c1917;
+  --color-ink-700: #44403c;
+  --color-ink-500: #78716c;
+  --color-ink-400: #a8a29e;
+
+  --color-clay-700: #92400e;
+  --color-clay-600: #b45309;
+  --color-clay-500: #d97706;
+  --color-clay-100: #fef3c7;
+
+  --color-moss-700: #3f6212;
+  --color-moss-600: #4d7c0f;
+  --color-moss-100: #ecfccb;
+
+  --color-rust-700: #991b1b;
+  --color-rust-600: #b91c1c;
+  --color-rust-100: #fee2e2;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+    Georgia, 'Times New Roman', serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Amounts sit in columns, so digits must not jump width as values change. */
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Long addresses and hashes wrap instead of forcing the page sideways. */
+.break-key {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/*
+ * A ruled underline that sits under display headings, echoing a printed
+ * masthead. Used sparingly — once per page.
+ */
+.rule-under {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-paper-300);
+}
+
+@keyframes lantern-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-soft-pulse {
+  animation: lantern-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes lantern-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: lantern-rise 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pulse,
+  .animate-rise {
+    animation: none;
+  }
+}
